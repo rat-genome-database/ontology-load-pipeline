@@ -203,15 +203,24 @@ public class OntologyDAO {
     }
 
     /**
-     * insert a new dag edge into ONT_DAG table
+     * insert a new dag edge into ONT_DAG table, or update the relation of an existing dag edge
      * @param parentTermAcc parent term accession id
      * @param childTermAcc child term accession id
      * @param relId relation id
+     * @return true if the dag edge already existed with a different relation (relation changed)
      * @throws Exception if something wrong happens in spring framework
      */
-    public int insertDag(String parentTermAcc, String childTermAcc, String relId) throws Exception {
+    public boolean insertDag(String parentTermAcc, String childTermAcc, String relId) throws Exception {
 
-        return dao.upsertDag(parentTermAcc, childTermAcc, relId);
+        String sql = "SELECT ont_rel_id FROM ont_dag WHERE parent_term_acc=? AND child_term_acc=?";
+        List<String> oldRelIds = StringListQuery.execute(dao, sql, parentTermAcc, childTermAcc);
+        boolean relationChanged = !oldRelIds.isEmpty() && !oldRelIds.contains(relId);
+        if( relationChanged ) {
+            logInsertedDags.debug("RELATION CHANGED "+parentTermAcc+"|"+childTermAcc+"|"+oldRelIds+" ==> "+relId);
+        }
+
+        dao.upsertDag(parentTermAcc, childTermAcc, relId);
+        return relationChanged;
     }
 
     /**

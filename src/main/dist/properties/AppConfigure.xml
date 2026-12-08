@@ -388,6 +388,7 @@
         <property name="relationshipSubstitutions">
             <map>
                 <entry key="BFO:0000050" value="part_of" />
+                <entry key="BFO:0000051" value="has_part" />
                 <entry key="BFO:0000066" value="occurs_in" />
                 <entry key="EFO:0000784" value="has_disease_location" />
                 <entry key="EFO:0001697" value="is_unit_of" />

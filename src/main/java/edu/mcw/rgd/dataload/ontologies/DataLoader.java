@@ -53,7 +53,9 @@ public class DataLoader {
                 else {
                     String relId = Relation.getRelIdFromRel(entry.getValue());
                     logger.debug("UPSERT DAG ("+parentTermAcc+","+childTermAcc+","+entry.getValue()+")");
-                    dao.insertDag(parentTermAcc, childTermAcc, relId);
+                    if( dao.insertDag(parentTermAcc, childTermAcc, relId) ) {
+                        counters.increment("DAG_EDGES_RELATION_CHANGED");
+                    }
                     counters.increment("DAG_EDGES_INCOMING");
                 }
             }
