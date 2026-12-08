@@ -697,6 +697,14 @@ public class FileParser {
         String termAcc = rec.getTerm().getAccId();
         if( termAcc!=null ) {
 
+            // a term without a name is a stub: f.e. ChEBI lists merged terms with just 'id' and 'alt_id' lines;
+            // such terms are loaded as obsolete (otherwise every run un-obsoletes them, reports a bogus name change,
+            // and then obsoletes them again as orphans)
+            if( Utils.isStringEmpty(rec.getTerm().getTerm()) && !rec.getTerm().isObsolete() ) {
+                rec.getTerm().setObsolete(1);
+                counters.increment("TERMS_WITHOUT_NAME_LOADED_AS_OBSOLETE");
+            }
+
             // for explicitly configured terms (e.g. GO:0005515 'protein binding'), force a
             // 'Not4Curation' synonym unless the incoming data already provides one
             if( explicitNot4CurationTerms!=null && explicitNot4CurationTerms.contains(termAcc)
