@@ -1,6 +1,7 @@
 Dec 08, 2026
   synonyms longer than 4000 bytes are skipped (they do not fit into ONT_SYNONYMS); logged, and counted in the summary as SYNONYMS_SKIPPED_OVER_4000_BYTES
   updated dependencies
+  sources: CL updated to release v2026-11-13; CHEBI downloaded as chebi.obo.gz
 
 Nov 24, 2026
   cycle detection: cycles are detected explicitly with CONNECT BY NOCYCLE, instead of relying on CONNECT BY exceptions
