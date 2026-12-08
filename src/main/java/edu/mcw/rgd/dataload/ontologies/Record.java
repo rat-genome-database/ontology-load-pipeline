@@ -33,6 +33,7 @@ public class Record {
     // "UPDATE";  term properties are to be updated
 
     private List<TermSynonym> synonyms = new ArrayList<>(); // incoming synonyms
+    private int tooLongSynonymsSkipped = 0; // incoming synonyms skipped because they exceed MAX_SYNONYM_NAME_LEN
     public SynonymManager synonymManager = new SynonymManager();
 
     private Map<String, Relation> edges = new HashMap<>(); // map term_acc to edge type
@@ -123,6 +124,7 @@ public class Record {
         // synonym names that do not fit into ONT_SYNONYMS.SYNONYM_NAME are skipped (f.e. InChI strings of large ChEBI polymers)
         int nameLen = syn.getName().getBytes(StandardCharsets.UTF_8).length;
         if( nameLen > MAX_SYNONYM_NAME_LEN ) {
+            tooLongSynonymsSkipped++;
             LogManager.getLogger("file_parser").warn("synonym too long ("+nameLen+" bytes), skipped: "
                     +syn.getTermAcc()+" ["+syn.getType()+"] "+syn.getName().substring(0, 100)+"...");
             return;
@@ -361,6 +363,9 @@ public class Record {
         }
 
         counters.add("SYNONYMS_MATCHED", synonymManager.matchingSynonyms.size());
+        if( tooLongSynonymsSkipped>0 ) {
+            counters.add("SYNONYMS_SKIPPED_OVER_4000_BYTES", tooLongSynonymsSkipped);
+        }
 
         // special QC for RS synonyms starting with 'RGD':
         //  to make strain to RS-term association possible, RS-term must have a synonym in form 'RGD ID: strainRgdId'
