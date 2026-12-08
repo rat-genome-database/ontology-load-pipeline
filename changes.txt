@@ -5,6 +5,7 @@ Dec 08, 2026
   BFO:0000051 relations loaded as has_part (HP), instead of not specified (NS)
   dag edges whose relation type changed are counted (DAG_EDGES_RELATION_CHANGED) and logged
   terms without a name (f.e. ChEBI stubs with just id and alt_id) are loaded as obsolete (TERMS_WITHOUT_NAME_LOADED_AS_OBSOLETE)
+  GO: go-basic.obo downloaded from the latest GitHub release (PURL and current.geneontology.org still served the 2026-07-26 release)
 
 Nov 24, 2026
   cycle detection fixed for postgres: recursive queries no longer throw on cycles, so cycles are detected explicitly

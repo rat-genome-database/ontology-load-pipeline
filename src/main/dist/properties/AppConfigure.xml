@@ -12,12 +12,13 @@
                    ...      https://raw.githubusercontent.com/...
                    -->
 
-                <!-- DOC URL: http://geneontology.org/docs/download-ontology/
-                     points to a monthly stable release of go.obo
+                <!-- as of Dec 2026, the PURL and current.geneontology.org still served the 2026-07-26 release,
+                     while weekly releases are published on GitHub:
                 <entry key="GO" value="http://purl.obolibrary.org/obo/go/go-basic.obo"/>
-                -->
-                <!-- current release of go.obo, go-basic.obo -->
                 <entry key="GO" value="https://current.geneontology.org/ontology/go-basic.obo"/>
+                -->
+                <!-- go-basic.obo from the latest GO release on GitHub (redirects to releases/download/vYYYY-MM-DD/go-basic.obo) -->
+                <entry key="GO" value="https://github.com/geneontology/go-ontology/releases/latest/download/go-basic.obo"/>
 
                 <entry key="MP" value="http://www.informatics.jax.org/downloads/reports/MPheno_OBO.ontology"/>
                 <!--<entry key="MP" value="https://build.obolibrary.io/job/obofoundry/job/pipeline-mp/job/master/lastSuccessfulBuild/artifact/src/ontology/mp.obo"/>-->
