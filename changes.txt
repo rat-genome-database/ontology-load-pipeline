@@ -2,6 +2,10 @@ Dec 08, 2026
   synonyms longer than 4000 bytes are skipped (they do not fit into ONT_SYNONYMS); logged, and counted in the summary as SYNONYMS_SKIPPED_OVER_4000_BYTES
   updated dependencies
   sources: CL updated to release v2026-11-13; CHEBI downloaded as chebi.obo.gz
+  CHEBI: RO:0000087 relations loaded as has_role (HR), instead of not specified (NS)
+  BFO:0000051 relations loaded as has_part (HP), instead of not specified (NS)
+  dag edges whose relation type changed are counted (DAG_EDGES_RELATION_CHANGED) and logged
+  terms without a name (f.e. ChEBI stubs with just id and alt_id) are loaded as obsolete (TERMS_WITHOUT_NAME_LOADED_AS_OBSOLETE)
 
 Nov 24, 2026
   cycle detection: cycles are detected explicitly with CONNECT BY NOCYCLE, instead of relying on CONNECT BY exceptions
