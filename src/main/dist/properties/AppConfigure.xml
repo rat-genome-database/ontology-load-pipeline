@@ -403,6 +403,7 @@
                 <entry key="RO:0000057" value="has_participant" />
                 <entry key="RO:0000081" value="role_of" />
                 <entry key="RO:0000086" value="has_quality" />
+                <entry key="RO:0000087" value="has_role" />
                 <entry key="RO:0001000" value="derives_from" />
                 <entry key="RO:0002104" value="has_plasma_membrane_part" />
                 <entry key="RO:0002174" value="dubious_for_taxon" />
