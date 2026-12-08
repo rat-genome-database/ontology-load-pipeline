@@ -9,6 +9,7 @@ import edu.mcw.rgd.process.Utils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ConcurrentSkipListSet;
 
@@ -17,6 +18,9 @@ import java.util.concurrent.ConcurrentSkipListSet;
  * @since 12/28/10
  */
 public class Record {
+
+    // max size of ONT_SYNONYMS.SYNONYM_NAME, in bytes (Oracle: VARCHAR2(4000 BYTE))
+    static final int MAX_SYNONYM_NAME_LEN = 4000;
 
     private static int _recno = 0;
     private int recNo;
@@ -113,6 +117,14 @@ public class Record {
 
         // synonym name must be different from its accession id
         if( Utils.stringsAreEqual(syn.getName(), syn.getTermAcc()) ) {
+            return;
+        }
+
+        // synonym names that do not fit into ONT_SYNONYMS.SYNONYM_NAME are skipped (f.e. InChI strings of large ChEBI polymers)
+        int nameLen = syn.getName().getBytes(StandardCharsets.UTF_8).length;
+        if( nameLen > MAX_SYNONYM_NAME_LEN ) {
+            LogManager.getLogger("file_parser").warn("synonym too long ("+nameLen+" bytes), skipped: "
+                    +syn.getTermAcc()+" ["+syn.getType()+"] "+syn.getName().substring(0, 100)+"...");
             return;
         }
 
