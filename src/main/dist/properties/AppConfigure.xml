@@ -26,7 +26,7 @@
 
                 <entry key="SO" value="https://github.com/The-Sequence-Ontology/SO-Ontologies/raw/master/Ontology_Files/so-simple.obo"/>
 
-                <entry key="CL" value="https://github.com/obophenotype/cell-ontology/releases/download/v2026-06-08/cl-basic.obo"/>
+                <entry key="CL" value="https://github.com/obophenotype/cell-ontology/releases/download/v2026-11-13/cl-basic.obo"/>
 
                 <entry key="MA" value="http://www.informatics.jax.org/downloads/reports/adult_mouse_anatomy.obo"/>
                 <!--<entry key="RDO" value="http://ctdbase.org/reports/CTD_diseases.obo.gz"/>-->
@@ -35,7 +35,7 @@
                 <entry key="NBO" value="https://raw.githubusercontent.com/obo-behavior/behavior-ontology/refs/heads/master/nbo-base.obo"/>
 
                 <entry key="HP" value="https://raw.githubusercontent.com/obophenotype/human-phenotype-ontology/master/hp.obo"/>
-                <entry key="CHEBI" value="https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi.obo"/>
+                <entry key="CHEBI" value="https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi.obo.gz"/>
 
                 <!-- OLD source: http://data.bioontology.org/ontologies/VT/download/?apikey=##APIKEY## -->
                 <entry key="VT" value="https://raw.githubusercontent.com/AnimalGenome/vertebrate-trait-ontology/master/current_release/vt.obo" />
